@@ -1,0 +1,446 @@
+{
+  "name": "MCP Server Titanic",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "2b4167af-174d-4e6d-b8d8-9738a26cb68c"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0eb70b3c-8f1e-49c6-9a7a-17a12dbc1a39",
+      "name": "MCP Server Trigger",
+      "webhookId": "2b4167af-174d-4e6d-b8d8-9738a26cb68c"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Predict the survival chance of one passenger\n",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/predict",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pclass",
+              "value": "={{ $fromAI('pclass', 'Ticket class 1, 2 or 3', 'number') }}"
+            },
+            {
+              "name": "sex",
+              "value": "={{ $fromAI('sex', 'male or female', 'string') }}"
+            },
+            {
+              "name": "age",
+              "value": "={{ $fromAI('age', 'Age in years', 'number') }}"
+            },
+            {
+              "name": "sibsp",
+              "value": "={{ $fromAI('sibsp', 'Siblings or spouse aboard', 'number', 0) }}"
+            },
+            {
+              "name": "parch",
+              "value": "={{ $fromAI('parch', 'Parents or children aboard', 'number', 0) }}"
+            },
+            {
+              "name": "embarked",
+              "value": "={{ $fromAI('embarked', 'Port S, C or Q', 'string', 'S') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        384,
+        32
+      ],
+      "id": "03d6e422-5707-475c-ac2e-2c03e5df053d",
+      "name": "predict_survival"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Explain which details raise or lower survival chance",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/explain",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pclass",
+              "value": "={{ $fromAI('pclass', 'Ticket class 1, 2 or 3', 'number') }}"
+            },
+            {
+              "name": "sex",
+              "value": "={{ $fromAI('sex', 'male or female', 'string') }}"
+            },
+            {
+              "name": "age",
+              "value": "={{ $fromAI('age', 'Age in years', 'number') }}"
+            },
+            {
+              "name": "sibsp",
+              "value": "={{ $fromAI('sibsp', 'Siblings or spouse aboard', 'number', 0) }}"
+            },
+            {
+              "name": "parch",
+              "value": "={{ $fromAI('parch', 'Parents or children aboard', 'number', 0) }}"
+            },
+            {
+              "name": "embarked",
+              "value": "={{ $fromAI('embarked', 'Port S, C or Q', 'string', 'S') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        -144,
+        208
+      ],
+      "id": "66c46955-aee0-4546-be00-74a2db915957",
+      "name": "explain_prediction"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Compare survival chance after changing one detail",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/what-if",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pclass",
+              "value": "={{ $fromAI('pclass', 'Ticket class 1, 2 or 3', 'number') }}"
+            },
+            {
+              "name": "sex",
+              "value": "={{ $fromAI('sex', 'male or female', 'string') }}"
+            },
+            {
+              "name": "age",
+              "value": "={{ $fromAI('age', 'Age in years', 'number') }}"
+            },
+            {
+              "name": "sibsp",
+              "value": "={{ $fromAI('sibsp', 'Siblings or spouse aboard', 'number', 0) }}"
+            },
+            {
+              "name": "parch",
+              "value": "={{ $fromAI('parch', 'Parents or children aboard', 'number', 0) }}"
+            },
+            {
+              "name": "embarked",
+              "value": "={{ $fromAI('embarked', 'Port S, C or Q', 'string', 'S') }}"
+            },
+            {
+              "name": "change_feature",
+              "value": "={{ $fromAI('change_feature', 'pclass, sex, age, sibsp, parch or embarked', 'string') }}"
+            },
+            {
+              "name": "new_value",
+              "value": "={{ $fromAI('new_value', 'The new value', 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        464,
+        224
+      ],
+      "id": "1079503f-f75f-4e7c-ad89-ff2567df456f",
+      "name": "what_if"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Survival rates by sex, class or port",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/stats",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "group_by",
+              "value": "={{ $fromAI('group_by', 'sex, pclass or embarked', 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        304,
+        336
+      ],
+      "id": "f9961ccc-7823-41a7-9647-efc2a7451d70",
+      "name": "dataset_stats"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Model name and accuracy",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/info",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        -96,
+        384
+      ],
+      "id": "5dc26e8a-6080-4890-85dd-4e916f00d389",
+      "name": "model_info"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Find which single change (class, port, family) would raise a passenger's survival chance the most",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/improve",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pclass",
+              "value": "={{ $fromAI('pclass', 'Ticket class 1, 2 or 3', 'number') }}"
+            },
+            {
+              "name": "sex",
+              "value": "={{ $fromAI('sex', 'male or female', 'string') }}"
+            },
+            {
+              "name": "age",
+              "value": "={{ $fromAI('age', 'Age in years', 'number') }}"
+            },
+            {
+              "name": "sibsp",
+              "value": "={{ $fromAI('sibsp', 'Siblings or spouse aboard', 'number', 0) }}"
+            },
+            {
+              "name": "parch",
+              "value": "={{ $fromAI('parch', 'Parents or children aboard', 'number', 0) }}"
+            },
+            {
+              "name": "embarked",
+              "value": "={{ $fromAI('embarked', 'Port S, C or Q', 'string', 'S') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dc9898eb-0b1f-4ec5-94f8-844fe4b50508",
+      "name": "improve_chance",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        -384,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Compare who gets a lifeboat seat under four boarding rules: random, women and children first, first class first, and AI model picks",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/lifeboat",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "seats",
+              "value": "={{ $fromAI('seats', 'Number of lifeboat seats, 1 to 1500', 'number', 500) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "514ad14e-2000-46e3-b63f-dfc1c96ee7bc",
+      "name": "lifeboat_simulator",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        -336,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Check whether the model makes more mistakes for some groups (by sex or pclass)",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/fairness",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "group_by",
+              "value": "={{ $fromAI('group_by', 'sex or pclass', 'string', 'sex') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "64088bbf-b2fe-4b31-8287-6026d594b99a",
+      "name": "fairness_audit",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        96,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Show what happened to the 10 most similar passengers in the dataset",
+        "method": "POST",
+        "url": "https://trash-excavate-glorify.ngrok-free.dev/similar",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pclass",
+              "value": "={{ $fromAI('pclass', 'Ticket class 1, 2 or 3', 'number') }}"
+            },
+            {
+              "name": "sex",
+              "value": "={{ $fromAI('sex', 'male or female', 'string') }}"
+            },
+            {
+              "name": "age",
+              "value": "={{ $fromAI('age', 'Age in years', 'number') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9df74b41-ecf5-41e6-87c4-ad7b13f6dafa",
+      "name": "similar_passengers",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        416
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "predict_survival": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "explain_prediction": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "what_if": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dataset_stats": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "model_info": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "improve_chance": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lifeboat_simulator": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fairness_audit": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "similar_passengers": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "6963d8ff-5cfc-4111-bf20-a1ad996cb048",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "7ab7c782f7913efeaa53f4c78146a2b365308e24859d34b22d0106a32e4e4f77"
+  },
+  "nodeGroups": [],
+  "id": "lcJVX2jitfCQ58lI",
+  "tags": []
+}

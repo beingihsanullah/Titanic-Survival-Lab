@@ -1,0 +1,152 @@
+{
+  "name": "MCP client Tool titanic",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "54ca32f8-a683-4246-b570-c023ee4ba2b5",
+      "name": "When chat message received",
+      "webhookId": "82f637f2-7346-430f-b739-6765b570116d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Titanic survival and fairness assistant. Always use the tools for predictions and statistics. Never guess numbers. If class, sex or age is missing for a passenger question, ask for it. Use improve_chance to show what would raise a chance, lifeboat_simulator to compare boarding rules, fairness_audit to check model bias, and similar_passengers to show comparable cases. The data is synthetic."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9aa89d92-1027-4f9f-8dc7-8b65a8c52369",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "2ef6c3f5-d968-4b5d-918e-1797b6c72b35",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "86bfe513-8798-4d84-926f-5c12b0f0c90c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://beingihsanullah.app.n8n.cloud/mcp/2b4167af-174d-4e6d-b8d8-9738a26cb68c",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        496,
+        192
+      ],
+      "id": "db9ded5c-f358-467c-8d3c-e57a1f93a30e",
+      "name": "MCP Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "2b94a70e-11ba-4855-8d22-cacb39b9b650",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "7ab7c782f7913efeaa53f4c78146a2b365308e24859d34b22d0106a32e4e4f77"
+  },
+  "nodeGroups": [],
+  "id": "88XG1EzGQqPFpaBT",
+  "tags": []
+}
